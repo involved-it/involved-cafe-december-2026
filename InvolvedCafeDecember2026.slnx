@@ -12,6 +12,7 @@
     <Project Path="Infrastructure/MyToDoList.Infrastructure.EFC/MyToDoList.Infrastructure.EFC.csproj" />
   </Folder>
   <Folder Name="/MyToDoList/4. Presentation/">
+    <Project Path="Presentation/MyToDoList.Presentation.MCP/MyToDoList.Presentation.MCP.csproj" />
     <Project Path="Presentation/MyToDoList.Presentation.BlazorServer/MyToDoList.Presentation.BlazorServer.csproj" />
     <Project Path="Presentation/MyToDoList.Presentation.WebApi/MyToDoList.Presentation.WebApi.csproj" />
   </Folder>
