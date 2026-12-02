@@ -35,7 +35,7 @@ working directory. Use the same `todos.db` as the Web API and Blazor app to see 
     "my-todos": {
       "type": "stdio",
       "command": "dotnet",
-      "args": ["run", "--project", "<ABSOLUTE PATH>/Presentation/MyToDoList.Presentation.MCP", "--no-launch-profile", "--no-build"],
+      "args": ["run", "--project", "<ABSOLUTE PATH>/MyToDoList/Presentation/MyToDoList.Presentation.MCP", "--no-launch-profile", "--no-build"],
       "env": {
         "DOTNET_ENVIRONMENT": "Development",
         "ConnectionStrings__Database": "Data Source=<ABSOLUTE PATH>/todos.db"

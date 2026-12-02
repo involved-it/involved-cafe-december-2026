@@ -1,22 +1,22 @@
 <Solution>
   <Folder Name="/MyToDoList/" />
   <Folder Name="/MyToDoList/1. Core/">
-    <Project Path="Core/MyToDoList.Core.Domain.Abstractions/MyToDoList.Core.Domain.Abstractions.csproj" />
-    <Project Path="Core/MyToDoList.Core.Domain/MyToDoList.Core.Domain.csproj" />
+    <Project Path="MyToDoList/Core/MyToDoList.Core.Domain.Abstractions/MyToDoList.Core.Domain.Abstractions.csproj" />
+    <Project Path="MyToDoList/Core/MyToDoList.Core.Domain/MyToDoList.Core.Domain.csproj" />
   </Folder>
   <Folder Name="/MyToDoList/2. Application/">
-    <Project Path="Application/MyToDoList.Application.Abstractions/MyToDoList.Application.Abstractions.csproj" />
-    <Project Path="Application/MyToDoList.Application.Business/MyToDoList.Application.Business.csproj" />
+    <Project Path="MyToDoList/Application/MyToDoList.Application.Abstractions/MyToDoList.Application.Abstractions.csproj" />
+    <Project Path="MyToDoList/Application/MyToDoList.Application.Business/MyToDoList.Application.Business.csproj" />
   </Folder>
   <Folder Name="/MyToDoList/3. Infrastructure/">
-    <Project Path="Infrastructure/MyToDoList.Infrastructure.EFC/MyToDoList.Infrastructure.EFC.csproj" />
+    <Project Path="MyToDoList/Infrastructure/MyToDoList.Infrastructure.EFC/MyToDoList.Infrastructure.EFC.csproj" />
   </Folder>
   <Folder Name="/MyToDoList/4. Presentation/">
-    <Project Path="Presentation/MyToDoList.Presentation.MCP/MyToDoList.Presentation.MCP.csproj" />
-    <Project Path="Presentation/MyToDoList.Presentation.BlazorServer/MyToDoList.Presentation.BlazorServer.csproj" />
-    <Project Path="Presentation/MyToDoList.Presentation.WebApi/MyToDoList.Presentation.WebApi.csproj" />
+    <Project Path="MyToDoList/Presentation/MyToDoList.Presentation.MCP/MyToDoList.Presentation.MCP.csproj" />
+    <Project Path="MyToDoList/Presentation/MyToDoList.Presentation.BlazorServer/MyToDoList.Presentation.BlazorServer.csproj" />
+    <Project Path="MyToDoList/Presentation/MyToDoList.Presentation.WebApi/MyToDoList.Presentation.WebApi.csproj" />
   </Folder>
   <Folder Name="/MyToDoList/5. Tests/">
-    <Project Path="Tests\MyToDoList.Tests.UnitTests\MyToDoList.Tests.UnitTests.csproj" />
+    <Project Path="MyToDoList\Tests\MyToDoList.Tests.UnitTests\MyToDoList.Tests.UnitTests.csproj" />
   </Folder>
 </Solution>
