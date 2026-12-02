@@ -3,6 +3,7 @@ using MudBlazor.Services;
 using MyToDoList.Application.Abstractions;
 using MyToDoList.Application.Business;
 using MyToDoList.Infrastructure.EFC;
+using MyToDoList.Infrastructure.Migrations;
 using MyToDoList.Presentation.BlazorServer.Components;
 using MyToDoList.Presentation.BlazorServer.Security;
 
@@ -17,6 +18,7 @@ if (builder.Environment.IsDevelopment())
 else
 {
     builder.Services.AddSqlServerPersistenceServices(builder.Configuration);
+    builder.Services.AddSqlServerMigrations(builder.Configuration);
 }
 
 // Who is signed in, per circuit (browser tab).
@@ -42,6 +44,9 @@ if (app.Environment.IsDevelopment())
 }
 else
 {
+    // Bring the SQL Server schema up to date before serving requests.
+    app.Services.MigrateDatabase();
+
     app.UseExceptionHandler("/Error", createScopeForErrors: true);
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();

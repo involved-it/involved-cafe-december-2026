@@ -1,6 +1,7 @@
 using MyToDoList.Application.Abstractions;
 using MyToDoList.Application.Business;
 using MyToDoList.Infrastructure.EFC;
+using MyToDoList.Infrastructure.Migrations;
 using MyToDoList.Presentation.WebApi;
 using MyToDoList.Presentation.WebApi.Security;
 
@@ -15,6 +16,7 @@ if (builder.Environment.IsDevelopment())
 else
 {
     builder.Services.AddSqlServerPersistenceServices(builder.Configuration);
+    builder.Services.AddSqlServerMigrations(builder.Configuration);
 }
 
 builder.Services.AddHttpContextAccessor();
@@ -42,6 +44,11 @@ if (app.Environment.IsDevelopment())
     // No migrations exist yet: create the schema on startup for local development.
     using var scope = app.Services.CreateScope();
     scope.ServiceProvider.GetRequiredService<ToDoDbContext>().Database.EnsureCreated();
+}
+else
+{
+    // Bring the SQL Server schema up to date before serving requests.
+    app.Services.MigrateDatabase();
 }
 
 app.UseExceptionHandler();

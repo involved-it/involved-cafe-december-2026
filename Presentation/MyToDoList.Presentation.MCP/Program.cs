@@ -1,6 +1,7 @@
 using MyToDoList.Application.Abstractions;
 using MyToDoList.Application.Business;
 using MyToDoList.Infrastructure.EFC;
+using MyToDoList.Infrastructure.Migrations;
 using MyToDoList.Presentation.MCP.Security;
 using MyToDoList.Presentation.MCP.Tools;
 
@@ -36,6 +37,7 @@ else
     // Deployed: clients connect over Streamable HTTP. Stateless, so it scales out and every tool call
     // runs inside its own HTTP request (which is where HttpUserContext finds the user).
     builder.Services.AddSqlServerPersistenceServices(builder.Configuration);
+    builder.Services.AddSqlServerMigrations(builder.Configuration);
     builder.Services.AddHttpContextAccessor();
     
     builder.Services.AddScoped<IUserContext, HttpUserContext>();
@@ -52,6 +54,9 @@ if (app.Environment.IsDevelopment())
 }
 else
 {
+    // Bring the SQL Server schema up to date before serving requests.
+    app.Services.MigrateDatabase();
+
     app.MapMcp("/mcp");
 }
 

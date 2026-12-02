@@ -10,6 +10,7 @@
   </Folder>
   <Folder Name="/MyToDoList/3. Infrastructure/">
     <Project Path="Infrastructure/MyToDoList.Infrastructure.EFC/MyToDoList.Infrastructure.EFC.csproj" />
+    <Project Path="Infrastructure/MyToDoList.Infrastructure.Migrations/MyToDoList.Infrastructure.Migrations.csproj" />
   </Folder>
   <Folder Name="/MyToDoList/4. Presentation/">
     <Project Path="Presentation/MyToDoList.Presentation.MCP/MyToDoList.Presentation.MCP.csproj" />
