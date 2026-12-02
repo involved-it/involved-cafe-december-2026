@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "my-todos": {
+      "type": "stdio",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "Presentation/MyToDoList.Presentation.MCP",
+        "--no-launch-profile",
+        "--no-build"
+      ],
+      "env": {
+        "DOTNET_ENVIRONMENT": "Development",
+        "ToDo__UserName": "Claude"
+      }
+    }
+  }
+}
