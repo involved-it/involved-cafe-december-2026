@@ -1,7 +1,6 @@
 using MyToDoList.Application.Abstractions;
 using MyToDoList.Application.Business;
 using MyToDoList.Infrastructure.EFC;
-using MyToDoList.Infrastructure.Migrations;
 using MyToDoList.Presentation.MCP.Security;
 using MyToDoList.Presentation.MCP.Tools;
 
@@ -17,6 +16,7 @@ builder.Logging.ClearProviders();
 builder.Logging.AddConsole(o => o.LogToStandardErrorThreshold = LogLevel.Trace);
 
 builder.Services.AddToDoApplicationServices();
+builder.Services.AddPersistenceServices(builder.Configuration);
 
 var mcp = builder.Services
     .AddMcpServer()
@@ -25,7 +25,6 @@ var mcp = builder.Services
 if (builder.Environment.IsDevelopment())
 {
     // Local: the MCP client (Rider, VS Code, Claude Desktop, ...) launches this process and talks over stdin/stdout.
-    builder.Services.AddSqlLitePersistenceServices(builder.Configuration);
     builder.Services.AddScoped<IUserContext, ConfigurationUserContext>();
     mcp.WithStdioServerTransport();
 
@@ -36,8 +35,6 @@ else
 {
     // Deployed: clients connect over Streamable HTTP. Stateless, so it scales out and every tool call
     // runs inside its own HTTP request (which is where HttpUserContext finds the user).
-    builder.Services.AddSqlServerPersistenceServices(builder.Configuration);
-    builder.Services.AddSqlServerMigrations(builder.Configuration);
     builder.Services.AddHttpContextAccessor();
     
     builder.Services.AddScoped<IUserContext, HttpUserContext>();
@@ -46,17 +43,11 @@ else
 
 var app = builder.Build();
 
-if (app.Environment.IsDevelopment())
-{
-    // No migrations exist yet: create the schema on startup for local development.
-    using var scope = app.Services.CreateScope();
-    scope.ServiceProvider.GetRequiredService<ToDoDbContext>().Database.EnsureCreated();
-}
-else
-{
-    // Bring the SQL Server schema up to date before serving requests.
-    app.Services.MigrateDatabase();
+// Creates the database and tables on first run (SQLite or SQL Server, per the "Database" section).
+app.Services.EnsureDatabaseCreated();
 
+if (!app.Environment.IsDevelopment())
+{
     app.MapMcp("/mcp");
 }
 

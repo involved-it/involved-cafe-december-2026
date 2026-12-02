@@ -9,7 +9,6 @@
     <ItemGroup>
       <ProjectReference Include="..\..\Application\MyToDoList.Application.Business\MyToDoList.Application.Business.csproj" />
       <ProjectReference Include="..\..\Infrastructure\MyToDoList.Infrastructure.EFC\MyToDoList.Infrastructure.EFC.csproj" />
-      <ProjectReference Include="..\..\Infrastructure\MyToDoList.Infrastructure.Migrations\MyToDoList.Infrastructure.Migrations.csproj" />
     </ItemGroup>
 
     <ItemGroup>

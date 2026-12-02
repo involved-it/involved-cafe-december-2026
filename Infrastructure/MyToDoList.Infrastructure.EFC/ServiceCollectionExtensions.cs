@@ -10,28 +10,42 @@ namespace MyToDoList.Infrastructure.EFC;
 
 public static class ServiceCollectionExtensions
 {
-    public static IServiceCollection AddSqlLitePersistenceServices(this IServiceCollection services, IConfiguration configuration)
+    /// <summary>Registers the DbContext for the provider in the "Database" section, plus repositories and query handlers.</summary>
+    public static IServiceCollection AddPersistenceServices(this IServiceCollection services, IConfiguration configuration)
     {
+        var database = DatabaseOptions.FromConfiguration(configuration);
+
         services.AddDbContext<ToDoDbContext>(options =>
-            options.UseSqlite(configuration.GetConnectionString("Database")));
-        
+        {
+            switch (database.Provider)
+            {
+                case DatabaseProvider.Sqlite:
+                    options.UseSqlite(database.ConnectionString);
+                    break;
+                case DatabaseProvider.SqlServer:
+                    options.UseSqlServer(database.ConnectionString);
+                    break;
+                default:
+                    throw new InvalidOperationException($"Unsupported database provider '{database.Provider}'.");
+            }
+        });
+
         services.AddRepositories();
         services.AddQueryHandlers();
 
         return services;
     }
-    
-    public static IServiceCollection AddSqlServerPersistenceServices(this IServiceCollection services, IConfiguration configuration)
-    {
-        services.AddDbContext<ToDoDbContext>(options =>
-            options.UseSqlServer(configuration.GetConnectionString("Database")));
-        
-        services.AddRepositories();
-        services.AddQueryHandlers();
 
-        return services;
+    /// <summary>
+    /// Creates the database and its tables from the EF Core model when they don't exist yet.
+    /// Kept simple on purpose (demo app): no migrations, so a model change means deleting the database.
+    /// </summary>
+    public static void EnsureDatabaseCreated(this IServiceProvider serviceProvider)
+    {
+        using var scope = serviceProvider.CreateScope();
+        scope.ServiceProvider.GetRequiredService<ToDoDbContext>().Database.EnsureCreated();
     }
-    
+
     private static IServiceCollection AddRepositories(this IServiceCollection services)
     {
         services.AddScoped<IRepository<ToDoList, string>, ToDoListBaseRepository>();
