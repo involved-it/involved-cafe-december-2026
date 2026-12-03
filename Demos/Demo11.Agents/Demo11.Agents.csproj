@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <!-- Target framework and the Demos.Shared reference come from ../Directory.Build.props -->
+
+    <ItemGroup>
+        <!-- Microsoft Agent Framework: agents, sessions (threads), multi-agent orchestration. Built on Microsoft.Extensions.AI. -->
+        <PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+    </ItemGroup>
+</Project>

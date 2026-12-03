@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- Shared by all demos: creating the IChatClient / IEmbeddingGenerator and some console helpers. -->
+
+    <ItemGroup>
+        <!-- The abstractions + middleware (function invocation, logging, caching, structured output, ...) -->
+        <PackageReference Include="Microsoft.Extensions.AI" Version="11.0.1" />
+        <!-- Adapter: OpenAI SDK client -> IChatClient. Works for Azure AI Foundry and any OpenAI-compatible server. -->
+        <PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="11.0.1" />
+        <PackageReference Include="OpenAI" Version="2.15.0" />
+    </ItemGroup>
+
+</Project>

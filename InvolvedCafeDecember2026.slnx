@@ -1,4 +1,20 @@
 <Solution>
+  <Folder Name="/Demos/">
+    <File Path="Demos/Directory.Build.props" />
+    <File Path="Demos/README.md" />
+    <Project Path="Demos/Demos.Shared/Demos.Shared.csproj" />
+    <Project Path="Demos/Demo01.HelloModel/Demo01.HelloModel.csproj" />
+    <Project Path="Demos/Demo02.ChatHistory/Demo02.ChatHistory.csproj" />
+    <Project Path="Demos/Demo03.SystemPrompt/Demo03.SystemPrompt.csproj" />
+    <Project Path="Demos/Demo04.Streaming/Demo04.Streaming.csproj" />
+    <Project Path="Demos/Demo05.ChatOptions/Demo05.ChatOptions.csproj" />
+    <Project Path="Demos/Demo06.StructuredOutput/Demo06.StructuredOutput.csproj" />
+    <Project Path="Demos/Demo07.ToolCalling/Demo07.ToolCalling.csproj" />
+    <Project Path="Demos/Demo08.Middleware/Demo08.Middleware.csproj" />
+    <Project Path="Demos/Demo09.EmbeddingsAndRag/Demo09.EmbeddingsAndRag.csproj" />
+    <Project Path="Demos/Demo10.McpTools/Demo10.McpTools.csproj" />
+    <Project Path="Demos/Demo11.Agents/Demo11.Agents.csproj" />
+  </Folder>
   <Folder Name="/MyToDoList/" />
   <Folder Name="/MyToDoList/1. Core/">
     <Project Path="MyToDoList/Core/MyToDoList.Core.Domain.Abstractions/MyToDoList.Core.Domain.Abstractions.csproj" />

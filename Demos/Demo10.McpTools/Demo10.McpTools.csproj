@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <!-- Target framework and the Demos.Shared reference come from ../Directory.Build.props -->
+
+    <ItemGroup>
+        <!-- The MCP C# SDK. Its McpClientTool derives from AIFunction, so MCP tools plug straight into ChatOptions.Tools. -->
+        <PackageReference Include="ModelContextProtocol" Version="2.4.0" />
+    </ItemGroup>
+</Project>

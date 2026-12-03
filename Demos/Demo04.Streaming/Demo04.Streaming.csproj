@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <!-- Target framework and the Demos.Shared reference come from ../Directory.Build.props -->
+</Project>

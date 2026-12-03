@@ -1,0 +1,18 @@
+<Project>
+    <!-- Shared settings for every demo project in this folder. -->
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <LangVersion>latest</LangVersion>
+    </PropertyGroup>
+
+    <!-- Every demo is a console app that references Demos.Shared. -->
+    <PropertyGroup Condition="'$(MSBuildProjectName)' != 'Demos.Shared'">
+        <OutputType>Exe</OutputType>
+    </PropertyGroup>
+
+    <ItemGroup Condition="'$(MSBuildProjectName)' != 'Demos.Shared'">
+        <ProjectReference Include="$(MSBuildThisFileDirectory)Demos.Shared/Demos.Shared.csproj" />
+    </ItemGroup>
+</Project>
