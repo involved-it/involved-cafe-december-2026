@@ -4,5 +4,8 @@
     <ItemGroup>
         <!-- Ollama's own .NET client. OllamaApiClient implements IChatClient directly. -->
         <PackageReference Include="OllamaSharp" Version="5.5.2" />
+
+        <!-- Foundry Local SDK: downloads and runs models inside this process (native runtime included). -->
+        <PackageReference Include="Microsoft.AI.Foundry.Local" Version="2.5.0" />
     </ItemGroup>
 </Project>

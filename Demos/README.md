@@ -54,21 +54,10 @@ In Rider: *Run configuration → Environment variables*.
 
 Anything with an OpenAI-compatible endpoint works: just point `Endpoint` and `ChatModel` in `AiConfig.cs` at it. No API key needed.
 
-**Foundry Local** (Microsoft's local runtime): step by step in [`Demo01.ConnectingToAi/README-FoundryLocal.md`](Demo01.ConnectingToAi/README-FoundryLocal.md).
-
-```bash
-brew tap microsoft/foundrylocal && brew install foundrylocal   # Windows: winget install Microsoft.FoundryLocal
-```
-
-```bash
-foundry model run phi-4-mini
-```
-
-```bash
-foundry service status      # shows the port, e.g. http://localhost:5273
-```
-
-Then use `Endpoint = "http://localhost:5273/v1"` and `ChatModel = "phi-4-mini"` (the id from `foundry model list`).
+**Foundry Local** (Microsoft's local runtime): demo 01 runs it **in process** with the `Microsoft.AI.Foundry.Local` NuGet package.
+Nothing to install: the first run downloads the model (`qwen2.5-0.5b`, 700 MB) to `~/.involved-cafe`.
+Details in [`Demo01.ConnectingToAi/README-FoundryLocal.md`](Demo01.ConnectingToAi/README-FoundryLocal.md).
+(The standalone `foundry` CLI can't be installed at the moment: its downloads return 404.)
 
 **Ollama**:
 
@@ -82,7 +71,7 @@ ollama pull llama3.2
 
 Then use `Endpoint = "http://localhost:11434/v1"` and `ChatModel = "llama3.2"`. LM Studio (`http://localhost:1234/v1`) works the same way.
 
-Demo 01 shows all of these side by side. The Foundry Local port and the model names are set right in its `Program.cs`.
+Demo 01 shows Foundry Local and Ollama side by side with Azure. The model names are set right in its `Program.cs`.
 
 ## Running the demos
 
@@ -103,7 +92,7 @@ so run `dotnet build` on the solution first. Its to-dos are stored in `todos.db`
 
 ## Things worth pointing out during the session
 
-- **01:** one `OpenAIClient` reaches Azure, Foundry Local and Ollama: only the endpoint changes. OllamaSharp shows a second route to the same `IChatClient`. Local models often don't know who they are (or claim to be another model).
+- **01:** one `OpenAIClient` reaches Azure, Foundry Local and Ollama: only the endpoint changes. Foundry Local runs *inside* the demo process (SDK + in-process web server), no install needed. OllamaSharp shows a second route to the same `IChatClient`. Local models often don't know who they are (or claim to be another model).
 - **02 → 03:** the API is stateless. "Memory" is just you re-sending the transcript, and every turn costs more input tokens.
 - **04:** system prompts are guidance, not security. Try "ignore your instructions" — small local models give in quickly.
 - **06:** `FinishReason == Length` tells you an answer got cut off. Check it in production code.
@@ -126,5 +115,6 @@ actually calling it, especially in demo 12 where a host has to choose between ag
 | `Microsoft.Extensions.AI` | `IChatClient`, `IEmbeddingGenerator` + middleware (function invocation, caching, logging, structured output) |
 | `Microsoft.Extensions.AI.OpenAI` + `OpenAI` | OpenAI SDK + adapter to `IChatClient`, for Azure AI Foundry and any OpenAI-compatible server |
 | `OllamaSharp` | Ollama's own client, implements `IChatClient` directly (demo 01) |
+| `Microsoft.AI.Foundry.Local` | Runs Foundry Local models in process (demo 01) |
 | `ModelContextProtocol` | MCP client (demo 11) |
 | `Microsoft.Agents.AI` | Microsoft Agent Framework (demo 12) |
