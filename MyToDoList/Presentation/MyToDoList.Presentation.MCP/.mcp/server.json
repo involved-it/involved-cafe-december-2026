@@ -1,22 +1,39 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
-  "description": "<your description here>",
-  "name": "io.github.<your GitHub username here>/<your repo name>",
+  "description": "MCP server that lets AI assistants manage MyToDoList to-dos.",
+  "name": "io.github.involved-it/my-todolist",
   "version": "0.1.0-beta",
   "packages": [
     {
       "registryType": "nuget",
-      "identifier": "<your package ID here>",
+      "identifier": "MyToDoList.Mcp",
       "version": "0.1.0-beta",
       "transport": {
         "type": "stdio"
       },
       "packageArguments": [],
-      "environmentVariables": []
+      "environmentVariables": [
+        {
+          "name": "DOTNET_ENVIRONMENT",
+          "description": "Must be 'Development' to use the stdio transport.",
+          "isRequired": true,
+          "default": "Development"
+        },
+        {
+          "name": "Database__ConnectionString",
+          "description": "SQLite connection string, e.g. 'Data Source=/absolute/path/todos.db'.",
+          "isRequired": true
+        },
+        {
+          "name": "ToDo__UserName",
+          "description": "Act as this user instead of the logged-in OS user.",
+          "isRequired": false
+        }
+      ]
     }
   ],
   "repository": {
-    "url": "https://github.com/<your GitHub username here>/<your repo name>",
+    "url": "https://github.com/involved-it/involved-cafe-december-2026",
     "source": "github"
   }
 }

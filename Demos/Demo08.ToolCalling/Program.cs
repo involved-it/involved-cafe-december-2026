@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Demo 07 · Tool calling (function calling)
+// Demo 08 · Tool calling (function calling)
 //
 // New: we give the model C# methods it may call. The model can't run code itself;
 // it answers "please call GetMenu()" and the FunctionInvokingChatClient middleware
@@ -17,7 +17,7 @@ using Demos.Shared;
 using Microsoft.Extensions.AI;
 using OpenAI;
 
-DemoConsole.Header("Demo 07 · Tool calling", "The model can call C# methods: read the menu, check the time, place orders.");
+MyChatBotConsole.Header("Demo 08 · Tool calling", "The model can call C# methods: read the menu, check the time, place orders.");
 
 // .UseFunctionInvocation() adds the loop that actually executes the tool calls.
 // Without it, you'd get a FunctionCallContent back and would have to run it yourself.
@@ -50,14 +50,14 @@ List<ChatMessage> history =
         """)
 ];
 
-DemoConsole.Info("Try: 'What's on the menu without milk?', 'Is the café still open?', 'Order two espressos for Sam', 'What has been ordered?'\n");
+MyChatBotConsole.Info("Try: 'What's on the menu without milk?', 'Is the café still open?', 'Order two espressos for Sam', 'What has been ordered?'\n");
 
-while (DemoConsole.Ask() is { } input)
+while (MyChatBotConsole.Ask() is { } input)
 {
     history.Add(new(ChatRole.User, input));
     var response = await client.GetResponseAsync(history, options);
     history.AddMessages(response);   // includes the tool calls + results, so the model remembers them
-    DemoConsole.Assistant(response.Text);
+    MyChatBotConsole.Assistant(response.Text);
 }
 
 // Plain C# class. Nothing AI-specific except the [Description]s, which help the model pick the right tool.
@@ -79,14 +79,14 @@ class Cafe
     [Description("Gets the café menu with prices in euro.")]
     public Dictionary<string, decimal> GetMenu()
     {
-        DemoConsole.Info("  🔧 GetMenu()");
+        MyChatBotConsole.Info("  🔧 GetMenu()");
         return Menu;
     }
 
     [Description("Gets the current local date and time. The café is open from 08:00 to 18:00.")]
     public string GetCurrentTime()
     {
-        DemoConsole.Info("  🔧 GetCurrentTime()");
+        MyChatBotConsole.Info("  🔧 GetCurrentTime()");
         return DateTime.Now.ToString("dddd yyyy-MM-dd HH:mm");
     }
 
@@ -96,7 +96,7 @@ class Cafe
         [Description("Number of drinks.")] int quantity,
         [Description("Name of the customer.")] string customerName)
     {
-        DemoConsole.Info($"  🔧 PlaceOrder(drink: {drink}, quantity: {quantity}, customerName: {customerName})");
+        MyChatBotConsole.Info($"  🔧 PlaceOrder(drink: {drink}, quantity: {quantity}, customerName: {customerName})");
 
         if (!Menu.TryGetValue(drink, out var price))
         {
@@ -110,7 +110,7 @@ class Cafe
     [Description("Lists all orders placed so far.")]
     public List<string> GetOrders()
     {
-        DemoConsole.Info("  🔧 GetOrders()");
+        MyChatBotConsole.Info("  🔧 GetOrders()");
         return _orders;
     }
 }

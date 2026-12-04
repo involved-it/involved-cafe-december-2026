@@ -1,7 +1,7 @@
 namespace Demos.Shared;
 
 /// <summary>Tiny console helpers so the demo code itself stays about the AI part.</summary>
-public static class DemoConsole
+public static class MyChatBotConsole
 {
     public static void Header(string title, string whatsNew)
     {

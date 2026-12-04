@@ -1,12 +1,12 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Demo 08 · Middleware pipeline
+// Demo 09 · Middleware pipeline
 //
 // New: IChatClient is composable, exactly like ASP.NET Core middleware.
 // Each layer wraps the next one and can inspect/modify the request and response:
 //
 //   your code ─► Guardrail ─► Cache ─► Logging ─► Timing ─► the actual model
 //
-// We already used one in demo 07: UseFunctionInvocation(). Here we add built-in
+// We already used one in demo 08: UseFunctionInvocation(). Here we add built-in
 // caching + logging, and write two of our own.
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -20,7 +20,7 @@ using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
-DemoConsole.Header("Demo 08 · Middleware", "Wrap the chat client with caching, logging and your own DelegatingChatClients.");
+MyChatBotConsole.Header("Demo 09 · Middleware", "Wrap the chat client with caching, logging and your own DelegatingChatClients.");
 
 using var loggerFactory = LoggerFactory.Create(b => b
     .AddSimpleConsole(o => o.SingleLine = true)
@@ -48,12 +48,12 @@ string[] questions =
 
 foreach (var question in questions)
 {
-    DemoConsole.Section("Request");
-    DemoConsole.User(question);
+    MyChatBotConsole.Section("Request");
+    MyChatBotConsole.User(question);
     var stopwatch = Stopwatch.StartNew();
     var response = await client.GetResponseAsync(question, new ChatOptions { Temperature = 0 });
-    DemoConsole.Assistant(response.Text);
-    DemoConsole.Info($"  total: {stopwatch.ElapsedMilliseconds:N0} ms");
+    MyChatBotConsole.Assistant(response.Text);
+    MyChatBotConsole.Info($"  total: {stopwatch.ElapsedMilliseconds:N0} ms");
 }
 
 /// <summary>A custom middleware: measure how long the model takes.</summary>
@@ -64,7 +64,7 @@ sealed class TimingChatClient(IChatClient inner) : DelegatingChatClient(inner)
     {
         var stopwatch = Stopwatch.StartNew();
         var response = await base.GetResponseAsync(messages, options, cancellationToken);
-        DemoConsole.Info($"  ⏱  model call took {stopwatch.ElapsedMilliseconds:N0} ms ({response.Usage?.TotalTokenCount} tokens)");
+        MyChatBotConsole.Info($"  ⏱  model call took {stopwatch.ElapsedMilliseconds:N0} ms ({response.Usage?.TotalTokenCount} tokens)");
         return response;
     }
 }
@@ -83,7 +83,7 @@ sealed class GuardrailChatClient(IChatClient inner) : DelegatingChatClient(inner
         var lastUserMessage = messages.LastOrDefault(m => m.Role == ChatRole.User)?.Text ?? string.Empty;
         if (Forbidden.Any(word => lastUserMessage.Contains(word, StringComparison.OrdinalIgnoreCase)))
         {
-            DemoConsole.Info("  🛡  guardrail blocked this request — the model was never called");
+            MyChatBotConsole.Info("  🛡  guardrail blocked this request — the model was never called");
             return Task.FromResult(new ChatResponse(new ChatMessage(ChatRole.Assistant, "Sorry, I can't help with that.")));
         }
 

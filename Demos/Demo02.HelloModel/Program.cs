@@ -1,9 +1,9 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Demo 01 · Hello, model
+// Demo 02 · Hello, model
 //
 // The smallest possible call: one prompt in, one answer out.
 // Every call is completely independent — the model has NO memory.
-// That's not a bug: an LLM API is stateless. "Memory" is something *we* build (demo 02).
+// That's not a bug: an LLM API is stateless. "Memory" is something *we* build (demo 03).
 // ─────────────────────────────────────────────────────────────────────────────
 
 using System.ClientModel;
@@ -11,7 +11,7 @@ using Demos.Shared;
 using Microsoft.Extensions.AI;
 using OpenAI;
 
-DemoConsole.Header("Demo 01 · Hello, model", "One prompt, one answer. No history, so the model forgets everything between calls.");
+MyChatBotConsole.Header("Demo 02 · Hello, model", "One prompt, one answer. No history, so the model forgets everything between calls.");
 
 // 1. OpenAIClient (OpenAI SDK) talks to any OpenAI-compatible endpoint: Azure AI Foundry, Foundry Local, ...
 // 2. .GetChatClient(model) picks the model (on Azure: your deployment name).
@@ -23,21 +23,21 @@ IChatClient client = new OpenAIClient(new ApiKeyCredential(AiConfig.ApiKey), new
 
 // 1. A single question.
 const string first = "Hi! My name is Sam and I drink my coffee black. Say hello back in one sentence.";
-DemoConsole.User(first);
+MyChatBotConsole.User(first);
 ChatResponse response = await client.GetResponseAsync(first);
-DemoConsole.Assistant(response.Text);
+MyChatBotConsole.Assistant(response.Text);
 
 // 2. A second, unrelated call. The model never saw the first message...
 const string second = "What's my name and how do I take my coffee?";
-DemoConsole.User(second);
+MyChatBotConsole.User(second);
 response = await client.GetResponseAsync(second);
-DemoConsole.Assistant(response.Text);
+MyChatBotConsole.Assistant(response.Text);
 
-DemoConsole.Info($"\nTokens used for that last call: {response.Usage?.InputTokenCount} in / {response.Usage?.OutputTokenCount} out");
+MyChatBotConsole.Info($"\nTokens used for that last call: {response.Usage?.InputTokenCount} in / {response.Usage?.OutputTokenCount} out");
 
 // 3. Try it yourself: every line is a brand-new conversation.
-DemoConsole.Section("Your turn (every question stands alone — empty line to quit)");
-while (DemoConsole.Ask() is { } question)
+MyChatBotConsole.Section("Your turn (every question stands alone — empty line to quit)");
+while (MyChatBotConsole.Ask() is { } question)
 {
-    DemoConsole.Assistant((await client.GetResponseAsync(question)).Text);
+    MyChatBotConsole.Assistant((await client.GetResponseAsync(question)).Text);
 }

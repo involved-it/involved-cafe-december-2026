@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Demo 04 · Streaming
+// Demo 05 · Streaming
 //
 // New: GetStreamingResponseAsync instead of GetResponseAsync.
 // Tokens are shown as soon as the model produces them — the "typing" effect you know
@@ -12,7 +12,7 @@ using Demos.Shared;
 using Microsoft.Extensions.AI;
 using OpenAI;
 
-DemoConsole.Header("Demo 04 · Streaming", "Words appear as they are generated. Compare time-to-first-token with the total time.");
+MyChatBotConsole.Header("Demo 05 · Streaming", "Words appear as they are generated. Compare time-to-first-token with the total time.");
 
 IChatClient client = new OpenAIClient(new ApiKeyCredential(AiConfig.ApiKey), new OpenAIClientOptions { Endpoint = new Uri(AiConfig.Endpoint) })
     .GetChatClient(AiConfig.ChatModel)
@@ -23,9 +23,9 @@ List<ChatMessage> history =
     new(ChatRole.System, "You are Bean, the barista of the Involved Café. You love telling stories about coffee.")
 ];
 
-DemoConsole.Info("Tip: ask something long, e.g. 'Tell me the history of espresso in 10 sentences.'\n");
+MyChatBotConsole.Info("Tip: ask something long, e.g. 'Tell me the history of espresso in 10 sentences.'\n");
 
-while (DemoConsole.Ask() is { } input)
+while (MyChatBotConsole.Ask() is { } input)
 {
     history.Add(new(ChatRole.User, input));
 
@@ -33,7 +33,7 @@ while (DemoConsole.Ask() is { } input)
     TimeSpan? firstToken = null;
     List<ChatResponseUpdate> updates = [];
 
-    DemoConsole.AssistantPrefix();
+    MyChatBotConsole.AssistantPrefix();
     await foreach (ChatResponseUpdate update in client.GetStreamingResponseAsync(history))
     {
         firstToken ??= stopwatch.Elapsed;
@@ -46,5 +46,5 @@ while (DemoConsole.Ask() is { } input)
     ChatResponse response = updates.ToChatResponse();
     history.AddMessages(response);
 
-    DemoConsole.Info($"  first token after {firstToken?.TotalMilliseconds:N0} ms · complete after {stopwatch.ElapsedMilliseconds:N0} ms · {updates.Count} chunks");
+    MyChatBotConsole.Info($"  first token after {firstToken?.TotalMilliseconds:N0} ms · complete after {stopwatch.ElapsedMilliseconds:N0} ms · {updates.Count} chunks");
 }

@@ -39,7 +39,7 @@
 
     <ItemGroup>
         <!-- Pulls in ModelContextProtocol (stdio) and adds the Streamable HTTP transport. -->
-        <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.1.0"/>
+        <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.4.0"/>
     </ItemGroup>
 
 </Project>

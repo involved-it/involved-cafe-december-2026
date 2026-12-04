@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <!-- Target framework and the Demos.Shared reference come from ../Directory.Build.props -->
+
+    <ItemGroup>
+        <!-- Ollama's own .NET client. OllamaApiClient implements IChatClient directly. -->
+        <PackageReference Include="OllamaSharp" Version="5.5.2" />
+    </ItemGroup>
+</Project>

@@ -16,12 +16,11 @@ an existing command or query, dispatched through `IUseCaseDispatcher`.
 
 ## Transports
 
-Like the database (SQLite locally, SQL Server elsewhere), the transport depends on the environment:
+The transport depends on the environment:
 
 |               | Development                          | Other environments                                  |
 |---------------|--------------------------------------|-----------------------------------------------------|
 | Transport     | stdio (the client starts the server) | Streamable HTTP on `/mcp` (stateless)               |
-| Database      | SQLite                               | SQL Server                                          |
 | Current user  | OS user (`ToDo:UserName` overrides)  | Authenticated identity, else the `X-User` header    |
 
 ### Local (stdio)
@@ -38,7 +37,7 @@ working directory. Use the same `todos.db` as the Web API and Blazor app to see 
       "args": ["run", "--project", "<ABSOLUTE PATH>/MyToDoList/Presentation/MyToDoList.Presentation.MCP", "--no-launch-profile", "--no-build"],
       "env": {
         "DOTNET_ENVIRONMENT": "Development",
-        "ConnectionStrings__Database": "Data Source=<ABSOLUTE PATH>/todos.db"
+        "Database__ConnectionString": "Data Source=<ABSOLUTE PATH>/todos.db"
       }
     }
   }
@@ -56,12 +55,12 @@ Claude Desktop / Claude Code use `"mcpServers"` instead of `"servers"`, and Clau
 To poke at the tools without an AI client, use the MCP Inspector:
 
 ```bash
-npx @modelcontextprotocol/inspector -e DOTNET_ENVIRONMENT=Development -e "ConnectionStrings__Database=Data Source=<ABSOLUTE PATH>/todos.db" dotnet run --project . --no-launch-profile --no-build
+npx @modelcontextprotocol/inspector -e DOTNET_ENVIRONMENT=Development -e "Database__ConnectionString=Data Source=<ABSOLUTE PATH>/todos.db" dotnet run --project . --no-launch-profile --no-build
 ```
 
 ### Deployed (HTTP)
 
-Run in any non-Development environment (`ASPNETCORE_ENVIRONMENT`) with a SQL Server `ConnectionStrings:Database`.
+Run in any non-Development environment (`ASPNETCORE_ENVIRONMENT`) with a `Database` section that points at a shared database (e.g. `Database__Provider=SqlServer` and `Database__ConnectionString=...`).
 Clients connect by URL:
 
 ```json

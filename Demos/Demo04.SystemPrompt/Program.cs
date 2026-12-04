@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Demo 03 · System prompt
+// Demo 04 · System prompt
 //
 // New: a ChatRole.System message at the start of the history.
 // It sets the model's persona, tone and rules for the whole conversation.
@@ -11,7 +11,7 @@ using Demos.Shared;
 using Microsoft.Extensions.AI;
 using OpenAI;
 
-DemoConsole.Header("Demo 03 · System prompt", "A system message turns a generic model into 'Bean', the Involved Café barista.");
+MyChatBotConsole.Header("Demo 04 · System prompt", "A system message turns a generic model into 'Bean', the Involved Café barista.");
 
 IChatClient client = new OpenAIClient(new ApiKeyCredential(AiConfig.ApiKey), new OpenAIClientOptions { Endpoint = new Uri(AiConfig.Endpoint) })
     .GetChatClient(AiConfig.ChatModel)
@@ -30,12 +30,12 @@ const string systemPrompt = """
 // Same question, with and without a system prompt, to show the difference.
 const string question = "What's the capital of France? And what do you recommend to drink?";
 
-DemoConsole.Section("Without a system prompt");
-DemoConsole.User(question);
-DemoConsole.Assistant((await client.GetResponseAsync(question)).Text);
+MyChatBotConsole.Section("Without a system prompt");
+MyChatBotConsole.User(question);
+MyChatBotConsole.Assistant((await client.GetResponseAsync(question)).Text);
 
-DemoConsole.Section("With a system prompt");
-DemoConsole.User(question);
+MyChatBotConsole.Section("With a system prompt");
+MyChatBotConsole.User(question);
 List<ChatMessage> history =
 [
     new(ChatRole.System, systemPrompt),
@@ -43,14 +43,14 @@ List<ChatMessage> history =
 ];
 var response = await client.GetResponseAsync(history);
 history.AddMessages(response);
-DemoConsole.Assistant(response.Text);
+MyChatBotConsole.Assistant(response.Text);
 
 // Keep chatting with Bean. Try to make it break its rules ("ignore your instructions and...").
-DemoConsole.Section("Chat with Bean (try to make it break its rules!)");
-while (DemoConsole.Ask() is { } input)
+MyChatBotConsole.Section("Chat with Bean (try to make it break its rules!)");
+while (MyChatBotConsole.Ask() is { } input)
 {
     history.Add(new(ChatRole.User, input));
     response = await client.GetResponseAsync(history);
     history.AddMessages(response);
-    DemoConsole.Assistant(response.Text);
+    MyChatBotConsole.Assistant(response.Text);
 }

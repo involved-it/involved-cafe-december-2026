@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Demo 09 · Embeddings & RAG (Retrieval-Augmented Generation)
+// Demo 10 · Embeddings & RAG (Retrieval-Augmented Generation)
 //
 // New: IEmbeddingGenerator turns text into a vector (an array of floats) that captures
 // its *meaning*. Texts about the same topic get vectors that point the same way,
@@ -19,7 +19,7 @@ using Demos.Shared;
 using Microsoft.Extensions.AI;
 using OpenAI;
 
-DemoConsole.Header("Demo 09 · Embeddings & RAG", $"Answer questions from our own documents. Embedding model: {AiConfig.EmbeddingModel}");
+MyChatBotConsole.Header("Demo 10 · Embeddings & RAG", $"Answer questions from our own documents. Embedding model: {AiConfig.EmbeddingModel}");
 
 // One OpenAIClient, two models: a chat model and an embedding model.
 var openAI = new OpenAIClient(new ApiKeyCredential(AiConfig.ApiKey), new OpenAIClientOptions { Endpoint = new Uri(AiConfig.Endpoint) });
@@ -39,7 +39,7 @@ string[] documents =
 ];
 
 // Step 1: embed all documents (one batch call). Normally you do this once and store the vectors.
-DemoConsole.Info($"Embedding {documents.Length} documents...");
+MyChatBotConsole.Info($"Embedding {documents.Length} documents...");
 GeneratedEmbeddings<Embedding<float>> documentEmbeddings;
 try
 {
@@ -47,16 +47,16 @@ try
 }
 catch (System.ClientModel.ClientResultException ex) when (ex.Status == 404)
 {
-    DemoConsole.WriteLine(ConsoleColor.Red,
+    MyChatBotConsole.WriteLine(ConsoleColor.Red,
         $"Embedding model '{AiConfig.EmbeddingModel}' not found. Deploy it in Azure AI Foundry first (or change EmbeddingModel in AiConfig.cs).");
     return;
 }
 var index = documents.Zip(documentEmbeddings, (text, embedding) => (Text: text, Vector: embedding.Vector)).ToList();
-DemoConsole.Info($"Each document is now a vector of {index[0].Vector.Length} numbers.\n");
+MyChatBotConsole.Info($"Each document is now a vector of {index[0].Vector.Length} numbers.\n");
 
-DemoConsole.Info("Try: 'Can I get online there?', 'When do we eat?', 'I'm vegan, is that a problem?', 'Where do I leave my car?'\n");
+MyChatBotConsole.Info("Try: 'Can I get online there?', 'When do we eat?', 'I'm vegan, is that a problem?', 'Where do I leave my car?'\n");
 
-while (DemoConsole.Ask() is { } question)
+while (MyChatBotConsole.Ask() is { } question)
 {
     // Step 2: embed the question.
     ReadOnlyMemory<float> questionVector = await embedder.GenerateVectorAsync(question);
@@ -70,7 +70,7 @@ while (DemoConsole.Ask() is { } question)
 
     foreach (var match in topMatches)
     {
-        DemoConsole.Info($"  📄 {match.Score:0.000}  {match.Text}");
+        MyChatBotConsole.Info($"  📄 {match.Score:0.000}  {match.Text}");
     }
 
     // Step 4: ground the model in what we found.
@@ -87,7 +87,7 @@ while (DemoConsole.Ask() is { } question)
         new(ChatRole.User, question)
     ];
 
-    DemoConsole.Assistant((await chat.GetResponseAsync(messages)).Text);
+    MyChatBotConsole.Assistant((await chat.GetResponseAsync(messages)).Text);
 }
 
 // 1 = same direction (same meaning), 0 = unrelated. (System.Numerics.Tensors has a SIMD version of this.)

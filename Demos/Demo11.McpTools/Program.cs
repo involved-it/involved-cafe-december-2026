@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Demo 10 · Tools from an MCP server
+// Demo 11 · Tools from an MCP server
 //
-// New: instead of writing tools in this app (demo 07), we borrow them from an
+// New: instead of writing tools in this app (demo 08), we borrow them from an
 // MCP (Model Context Protocol) server — here: our own MyToDoList.Presentation.MCP.
 // The same server works in Claude, VS Code, Rider, ... and now in our own app.
 //
@@ -17,7 +17,7 @@ using Microsoft.Extensions.AI;
 using OpenAI;
 using ModelContextProtocol.Client;
 
-DemoConsole.Header("Demo 10 · MCP tools", "The model manages your to-dos through the MyToDoList MCP server.");
+MyChatBotConsole.Header("Demo 11 · MCP tools", "The model manages your to-dos through the MyToDoList MCP server.");
 
 var repositoryRoot = FindRepositoryRoot();
 
@@ -35,18 +35,18 @@ var transport = new StdioClientTransport(new StdioClientTransportOptions
     }
 });
 
-DemoConsole.Info("Starting the MCP server...");
+MyChatBotConsole.Info("Starting the MCP server...");
 await using McpClient mcp = await McpClient.CreateAsync(transport);
 
 // 2. Ask the server which tools it offers. Each McpClientTool IS an AIFunction.
 IList<McpClientTool> tools = await mcp.ListToolsAsync();
-DemoConsole.Info($"Connected to '{mcp.ServerInfo?.Name}'. Tools:");
+MyChatBotConsole.Info($"Connected to '{mcp.ServerInfo?.Name}'. Tools:");
 foreach (var tool in tools)
 {
-    DemoConsole.Info($"  • {tool.Name}: {tool.Description?.Split('\n')[0]}");
+    MyChatBotConsole.Info($"  • {tool.Name}: {tool.Description?.Split('\n')[0]}");
 }
 
-// 3. From here on it's demo 07 again: function invocation + tools in ChatOptions.
+// 3. From here on it's demo 08 again: function invocation + tools in ChatOptions.
 IChatClient client = new OpenAIClient(new ApiKeyCredential(AiConfig.ApiKey), new OpenAIClientOptions { Endpoint = new Uri(AiConfig.Endpoint) })
     .GetChatClient(AiConfig.ChatModel)
     .AsIChatClient()
@@ -54,7 +54,7 @@ IChatClient client = new OpenAIClient(new ApiKeyCredential(AiConfig.ApiKey), new
     .UseFunctionInvocation(configure: f => f.FunctionInvoker = async (context, cancellationToken) =>
     {
         // Hook to show which MCP tool the model calls.
-        DemoConsole.Info($"  🔧 {context.Function.Name}({string.Join(", ", context.Arguments.Select(a => $"{a.Key}: {a.Value}"))})");
+        MyChatBotConsole.Info($"  🔧 {context.Function.Name}({string.Join(", ", context.Arguments.Select(a => $"{a.Key}: {a.Value}"))})");
         return await context.Function.InvokeAsync(context.Arguments, cancellationToken);
     })
     .Build();
@@ -69,14 +69,14 @@ List<ChatMessage> history =
         """)
 ];
 
-DemoConsole.Info("\nTry: 'What's on my list?', 'Remind me to buy coffee beans before Friday', 'Mark the coffee beans one as done', 'Delete everything that's done'\n");
+MyChatBotConsole.Info("\nTry: 'What's on my list?', 'Remind me to buy coffee beans before Friday', 'Rename the coffee beans one to \"Buy decaf beans\"', 'Delete the coffee beans one'\n");
 
-while (DemoConsole.Ask() is { } input)
+while (MyChatBotConsole.Ask() is { } input)
 {
     history.Add(new(ChatRole.User, input));
     var response = await client.GetResponseAsync(history, options);
     history.AddMessages(response);
-    DemoConsole.Assistant(response.Text);
+    MyChatBotConsole.Assistant(response.Text);
 }
 
 static string FindRepositoryRoot()

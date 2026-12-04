@@ -5,6 +5,6 @@ namespace MyToDoList.Core.Domain;
 
 public record ToDoList : IAggregate<string>
 {
-    public string AggregateKey { get; init; } // Filled in with the owner.
-    public ImmutableList<ToDo> ToDos { get; set; }
+    public required string AggregateKey { get; init; } // Filled in with the owner.
+    public required ImmutableList<ToDo> ToDos { get; set; }
 }
