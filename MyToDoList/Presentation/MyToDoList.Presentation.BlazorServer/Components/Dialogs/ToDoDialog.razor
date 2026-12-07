@@ -1,4 +1,9 @@
-<EditForm Model="Model" OnValidSubmit="Submit">
+@implements IDisposable
+@using MyToDoList.Application.Abstractions.Commands.GenerateToDoDescription
+@inject IUseCaseDispatcher Dispatcher
+@inject ISnackbar Snackbar
+
+<EditForm EditContext="_editContext" OnValidSubmit="Submit">
     <DataAnnotationsValidator />
     <MudDialog>
         <DialogContent>
@@ -7,11 +12,27 @@
                           AutoFocus="true" Immediate="true" Class="mb-4" />
             <MudTextField @bind-Value="Model.Description" For="() => Model.Description"
                           Label="Description" Variant="Variant.Outlined" Counter="2000" MaxLength="2000"
-                          Lines="5" Immediate="true" />
+                          Lines="5" Immediate="true" Disabled="_generating" />
+            <div class="d-flex justify-end mt-2">
+                <MudButton Variant="Variant.Outlined" Color="Color.Secondary" Size="Size.Small"
+                           StartIcon="@(_generating ? null : Icons.Material.Filled.AutoAwesome)"
+                           Disabled="!CanGenerate" OnClick="GenerateDescriptionAsync">
+                    @if (_generating)
+                    {
+                        <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="mr-2" />
+                        <span>Generating…</span>
+                    }
+                    else
+                    {
+                        <span>Generate description</span>
+                    }
+                </MudButton>
+            </div>
         </DialogContent>
         <DialogActions>
             <MudButton OnClick="() => MudDialog.Cancel()">Cancel</MudButton>
-            <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary">Save</MudButton>
+            <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary"
+                       Disabled="_generating">Save</MudButton>
         </DialogActions>
     </MudDialog>
 </EditForm>
@@ -23,5 +44,46 @@
     [Parameter]
     public ToDoFormModel Model { get; set; } = new();
 
+    private EditContext _editContext = default!;
+    private bool _generating;
+
+    // Cancels a running generation when the dialog closes.
+    private readonly CancellationTokenSource _closed = new();
+
+    private bool CanGenerate => !_generating && !string.IsNullOrWhiteSpace(Model.Title);
+
+    protected override void OnInitialized() => _editContext = new EditContext(Model);
+
+    private async Task GenerateDescriptionAsync()
+    {
+        _generating = true;
+        try
+        {
+            Model.Description = await Dispatcher.SendAsync(
+                new GenerateToDoDescriptionCommand { Title = Model.Title }, _closed.Token);
+
+            // Re-validates the description, so a "required" message from before disappears.
+            _editContext.NotifyFieldChanged(FieldIdentifier.Create(() => Model.Description));
+        }
+        catch (OperationCanceledException) when (_closed.IsCancellationRequested)
+        {
+            // The dialog was closed while generating.
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Could not generate a description: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            _generating = false;
+        }
+    }
+
     private void Submit() => MudDialog.Close(DialogResult.Ok(Model));
+
+    public void Dispose()
+    {
+        _closed.Cancel();
+        _closed.Dispose();
+    }
 }

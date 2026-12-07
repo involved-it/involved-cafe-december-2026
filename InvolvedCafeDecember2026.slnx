@@ -27,6 +27,7 @@
   </Folder>
   <Folder Name="/MyToDoList/3. Infrastructure/">
     <Project Path="MyToDoList/Infrastructure/MyToDoList.Infrastructure.EFC/MyToDoList.Infrastructure.EFC.csproj" />
+    <Project Path="MyToDoList/Infrastructure/MyToDoList.Infrastructure.Foundry/MyToDoList.Infrastructure.Foundry.csproj" />
   </Folder>
   <Folder Name="/MyToDoList/4. Presentation/">
     <Project Path="MyToDoList/Presentation/MyToDoList.Presentation.MCP/MyToDoList.Presentation.MCP.csproj" />

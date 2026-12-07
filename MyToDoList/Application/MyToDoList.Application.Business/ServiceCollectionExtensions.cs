@@ -1,5 +1,9 @@
+using System.Reflection;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using MyToDoList.Application.Abstractions;
+using MyToDoList.Application.Abstractions.Ai;
+using MyToDoList.Application.Business.CommandHandlers.GenerateToDoDescription;
 using MyToDoList.Application.Business.Decorators;
 using MyToDoList.Application.Business.Dispatching;
 
@@ -13,6 +17,9 @@ public static class ServiceCollectionExtensions
 
         // Runs each use case in its own DI scope.
         services.AddScoped<IUseCaseDispatcher, UseCaseDispatcher>();
+
+        // Hosts with AI (the Blazor app, via AddFoundryServices) register the real one; TryAdd keeps that one, whatever the order.
+        services.TryAddSingleton<IToDoDescriptionGenerator, UnavailableToDoDescriptionGenerator>();
 
         return services;
     }
@@ -31,6 +38,13 @@ public static class ServiceCollectionExtensions
         {
             // The real handler, resolvable only by its concrete type...
             services.AddScoped(implementation);
+
+            // Handlers that don't use the database skip the transaction.
+            if (implementation.GetCustomAttribute<NonTransactionalAttribute>() is not null)
+            {
+                services.AddScoped(service, sp => sp.GetRequiredService(implementation));
+                continue;
+            }
 
             // ...wrapped in a transactional decorator, which is what consumers get for the interface.
             var decoratorDefinition = service.GetGenericTypeDefinition() == typeof(ICommandHandler<>)

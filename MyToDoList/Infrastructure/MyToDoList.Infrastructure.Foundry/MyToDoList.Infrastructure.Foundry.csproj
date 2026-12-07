@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\..\Application\MyToDoList.Application.Abstractions\MyToDoList.Application.Abstractions.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <!-- Microsoft Agent Framework: the agent that writes the descriptions. Built on Microsoft.Extensions.AI (IChatClient). -->
+      <PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+      <!-- IChatClient + AddChatClient (DI) and the adapter from the OpenAI SDK, which talks to both Azure AI Foundry and Foundry Local. -->
+      <PackageReference Include="Microsoft.Extensions.AI" Version="11.0.1" />
+      <PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="11.0.1" />
+      <PackageReference Include="OpenAI" Version="2.15.0" />
+      <!-- Foundry Local SDK: downloads and runs a model inside this process (Development only). -->
+      <PackageReference Include="Microsoft.AI.Foundry.Local" Version="2.5.0" />
+      <!-- IHostEnvironment: Development or not. -->
+      <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.15" />
+    </ItemGroup>
+
+</Project>
