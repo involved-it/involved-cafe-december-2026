@@ -1,7 +1,9 @@
 @page "/all"
+@implements IDisposable
 @using MyToDoList.Application.Abstractions.Queries.GetAllToDos
 @inject IUseCaseDispatcher Dispatcher
 @inject ISnackbar Snackbar
+@inject ToDoListEvents ToDoListEvents
 
 <PageTitle>Everybody's to-dos</PageTitle>
 
@@ -34,7 +36,11 @@
     private bool _loading;
     private string? _search;
 
-    protected override Task OnInitializedAsync() => LoadAsync();
+    protected override Task OnInitializedAsync()
+    {
+        ToDoListEvents.Changed += OnToDoListChanged;
+        return LoadAsync();
+    }
 
     private async Task LoadAsync()
     {
@@ -58,4 +64,13 @@
         || toDo.Owner.Contains(_search, StringComparison.OrdinalIgnoreCase)
         || toDo.Title.Contains(_search, StringComparison.OrdinalIgnoreCase)
         || toDo.Description.Contains(_search, StringComparison.OrdinalIgnoreCase);
+
+    // E.g. the chatbot added a to-do.
+    private void OnToDoListChanged() => InvokeAsync(async () =>
+    {
+        await LoadAsync();
+        StateHasChanged();
+    });
+
+    public void Dispose() => ToDoListEvents.Changed -= OnToDoListChanged;
 }

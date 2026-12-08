@@ -19,6 +19,8 @@
       <PackageReference Include="OpenAI" Version="2.15.0" />
       <!-- Foundry Local SDK: downloads and runs a model inside this process (Development only). -->
       <PackageReference Include="Microsoft.AI.Foundry.Local" Version="2.5.0" />
+      <!-- MCP client: the chatbot uses the tools of the MyToDoList MCP server. McpClientTool is an AIFunction. -->
+      <PackageReference Include="ModelContextProtocol" Version="2.4.0" />
       <!-- IHostEnvironment: Development or not. -->
       <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.15" />
     </ItemGroup>

@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using MyToDoList.Application.Abstractions;
 using MyToDoList.Application.Abstractions.Ai;
 using MyToDoList.Application.Business.CommandHandlers.GenerateToDoDescription;
+using MyToDoList.Application.Business.CommandHandlers.SendChatMessage;
 using MyToDoList.Application.Business.Decorators;
 using MyToDoList.Application.Business.Dispatching;
 
@@ -18,8 +19,9 @@ public static class ServiceCollectionExtensions
         // Runs each use case in its own DI scope.
         services.AddScoped<IUseCaseDispatcher, UseCaseDispatcher>();
 
-        // Hosts with AI (the Blazor app, via AddFoundryServices) register the real one; TryAdd keeps that one, whatever the order.
+        // Hosts with AI (the Blazor app, via AddFoundryServices) register the real ones; TryAdd keeps those, whatever the order.
         services.TryAddSingleton<IToDoDescriptionGenerator, UnavailableToDoDescriptionGenerator>();
+        services.TryAddSingleton<IToDoAssistant, UnavailableToDoAssistant>();
 
         return services;
     }

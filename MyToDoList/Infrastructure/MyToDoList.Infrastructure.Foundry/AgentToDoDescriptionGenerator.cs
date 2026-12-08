@@ -7,7 +7,7 @@ namespace MyToDoList.Infrastructure.Foundry;
 /// <summary>Writes to-do descriptions with a Microsoft Agent Framework agent.</summary>
 /// <remarks>
 /// The agent doesn't know (or care) which model it talks to: that's the <see cref="IChatClient"/> it gets from DI,
-/// Foundry Local in Development and Azure AI Foundry everywhere else (see <see cref="ServiceCollectionExtensions"/>).
+/// Foundry Local or Azure AI Foundry, per "Foundry:Provider" in appsettings.json (see <see cref="ServiceCollectionExtensions"/>).
 /// </remarks>
 internal sealed class AgentToDoDescriptionGenerator : IToDoDescriptionGenerator
 {

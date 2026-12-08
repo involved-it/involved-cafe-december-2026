@@ -6,18 +6,22 @@ using MyToDoList.Infrastructure.EFC;
 using MyToDoList.Infrastructure.Foundry;
 using MyToDoList.Presentation.BlazorServer.Components;
 using MyToDoList.Presentation.BlazorServer.Security;
+using MyToDoList.Presentation.BlazorServer.State;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddToDoApplicationServices();
 builder.Services.AddPersistenceServices(builder.Configuration);
 
-// AI: Foundry Local (in process) in Development, Azure AI Foundry everywhere else.
-// In Development this waits for the local model: the first run downloads it (700 MB).
-await builder.Services.AddFoundryServicesAsync(builder.Configuration, builder.Environment);
+// AI: Foundry Local (in process) or Azure AI Foundry, per "Foundry:Provider" in appsettings.json.
+// With Local this waits for the model: the first run downloads it (700 MB).
+await builder.Services.AddFoundryServicesAsync(builder.Configuration);
 
 // Who is signed in, per circuit (browser tab).
 builder.Services.AddScoped<CurrentUser>();
+
+// Lets the chatbot tell the pages that the to-do list may have changed, per circuit.
+builder.Services.AddScoped<ToDoListEvents>();
 
 // Lets the use-case scopes created by the dispatcher reach the circuit's CurrentUser.
 builder.Services.AddSingleton<CircuitServicesAccessor>();

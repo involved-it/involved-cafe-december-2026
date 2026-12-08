@@ -6,6 +6,7 @@
 @using MyToDoList.Application.Abstractions.Queries.GetMyTodos
 @inject IUseCaseDispatcher Dispatcher
 @inject CurrentUser CurrentUser
+@inject ToDoListEvents ToDoListEvents
 @inject IDialogService DialogService
 @inject ISnackbar Snackbar
 
@@ -53,6 +54,7 @@ else
     protected override async Task OnInitializedAsync()
     {
         CurrentUser.Changed += OnUserChanged;
+        ToDoListEvents.Changed += OnToDoListChanged;
         await LoadAsync();
     }
 
@@ -143,5 +145,12 @@ else
         StateHasChanged();
     });
 
-    public void Dispose() => CurrentUser.Changed -= OnUserChanged;
+    // E.g. the chatbot added a to-do.
+    private void OnToDoListChanged() => OnUserChanged();
+
+    public void Dispose()
+    {
+        CurrentUser.Changed -= OnUserChanged;
+        ToDoListEvents.Changed -= OnToDoListChanged;
+    }
 }

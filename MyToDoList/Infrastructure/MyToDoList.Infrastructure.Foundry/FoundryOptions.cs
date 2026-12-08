@@ -2,7 +2,36 @@ using Microsoft.Extensions.Configuration;
 
 namespace MyToDoList.Infrastructure.Foundry;
 
-/// <summary>"Foundry:Azure" in appsettings.json: the Azure AI Foundry deployment used outside Development.</summary>
+public enum FoundryProvider
+{
+    /// <summary>Foundry Local: a small model inside this process. No Azure, no key, no costs.</summary>
+    Local,
+
+    /// <summary>Azure AI Foundry: a model deployed in Azure ("Foundry:Azure" section).</summary>
+    Azure
+}
+
+/// <summary>The "Foundry" section of appsettings.json: which model the AI features use.</summary>
+public sealed class FoundryOptions
+{
+    public const string SectionName = "Foundry";
+
+    public FoundryProvider Provider { get; init; }
+
+    public static FoundryOptions FromConfiguration(IConfiguration configuration)
+    {
+        var section = configuration.GetSection(SectionName);
+
+        var provider = section[nameof(Provider)];
+        if (!Enum.TryParse<FoundryProvider>(provider, ignoreCase: true, out var parsedProvider))
+            throw new InvalidOperationException(
+                $"'{SectionName}:{nameof(Provider)}' must be one of: {string.Join(", ", Enum.GetNames<FoundryProvider>())} (was '{provider}').");
+
+        return new FoundryOptions { Provider = parsedProvider };
+    }
+}
+
+/// <summary>"Foundry:Azure" in appsettings.json: the Azure AI Foundry deployment, used when "Foundry:Provider" is Azure.</summary>
 public sealed class AzureFoundryOptions
 {
     public const string SectionName = "Foundry:Azure";
@@ -35,7 +64,7 @@ public sealed class AzureFoundryOptions
                 $"'{section.Path}:{key}' is not configured (as an environment variable: {section.Path.Replace(":", "__")}__{key}).");
 }
 
-/// <summary>"Foundry:Local" in appsettings.Development.json: the model Foundry Local runs inside this process in Development.</summary>
+/// <summary>"Foundry:Local" in appsettings.json: the model Foundry Local runs inside this process, used when "Foundry:Provider" is Local.</summary>
 public sealed class FoundryLocalOptions
 {
     public const string SectionName = "Foundry:Local";
