@@ -3,6 +3,7 @@ using MudBlazor.Services;
 using MyToDoList.Application.Abstractions;
 using MyToDoList.Application.Business;
 using MyToDoList.Infrastructure.EFC;
+using MyToDoList.Infrastructure.Foundry;
 using MyToDoList.Presentation.BlazorServer.Components;
 using MyToDoList.Presentation.BlazorServer.Security;
 
@@ -10,6 +11,10 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddToDoApplicationServices();
 builder.Services.AddPersistenceServices(builder.Configuration);
+
+// AI: Foundry Local (in process) in Development, Azure AI Foundry everywhere else.
+// In Development this waits for the local model: the first run downloads it (700 MB).
+await builder.Services.AddFoundryServicesAsync(builder.Configuration, builder.Environment);
 
 // Who is signed in, per circuit (browser tab).
 builder.Services.AddScoped<CurrentUser>();

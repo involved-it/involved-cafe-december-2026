@@ -29,9 +29,9 @@ IEmbeddingGenerator<string, Embedding<float>> embedder = openAI.GetEmbeddingClie
 // Our "knowledge base". Facts the model cannot possibly know.
 string[] documents =
 [
-    "The Involved Café takes place on the first Wednesday of every month, from 17:30 until 21:00.",
+    "The Involved Café takes place on a tuesday or thursday every three months, from 17:30 until 21:00.",
     "The wifi network at the Involved Café is called 'InvolvedGuests'. The code is on the whiteboard next to the coffee machine.",
-    "Pizza is ordered at 18:30. Vegetarian and vegan options are always available; tell the organiser about allergies before 12:00.",
+    "Pizza is ordered at 17:30. Vegetarian and vegan options are never available; tell the organiser about allergies before 12:00.",
     "The December 2026 edition is about AI in .NET: Microsoft.Extensions.AI, MCP servers and running models locally.",
     "Parking is free in the underground garage; take ticket and ask at the reception for an exit card.",
     "The coffee machine is a 2019 Rancilio. Only the organiser is allowed to descale it.",
