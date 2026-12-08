@@ -12,8 +12,13 @@
       ],
       "env": {
         "DOTNET_ENVIRONMENT": "Development",
-        "ToDo__UserName": "Claude"
+        "ToDo__UserName": "Claude-Stdio"
       }
+    },
+    "my-todos": {
+      "type": "http",
+      "url": "http://localhost:5280/mcp",
+      "headers": { "X-User": "Claude-Http" }
     }
   }
 }
